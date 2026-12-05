@@ -8,13 +8,13 @@ _(leeg)_
 
 ## Open werk
 
-### 9. Brevo-delta en go/no-go in de week van de send (werkdatum 12 november)
+### 9. Brevo-delta en go/no-go in de week van de send (send donderdag 10 december)
 
-**[flagship-review] [beslissing Jaap]** Baseline staat (21 oktober, lijst 20, 2.163 leden, 464 suppressies; [bewijs](../reports/brevo-baseline-import-2026-10-21.md)). Sindsdien schrijven Form43/feed7 en de automator nog op Mailchimp; alles wat na T0 `2026-10-21T11:01:06.771Z` binnenkomt of afmeldt moet vóór de send naar lijst 20, met suppressies voorop. Jaap besloot 29 oktober: eerste Brevo-send pas over twee weken (werkdatum donderdag 12 november; go/no-go maandag 9, delta woensdag 11 november afgeleid).
+**[flagship-review] [beslissing Jaap]** Baseline staat (21 oktober, lijst 20, 2.163 leden, 464 suppressies; [bewijs](../reports/brevo-baseline-import-2026-10-21.md)). Sindsdien schrijven Form43/feed7 en de automator nog op Mailchimp; alles wat na T0 `2026-10-21T11:01:06.771Z` binnenkomt of afmeldt moet vóór de send naar lijst 20, met suppressies voorop. Jaap besloot op 27 november (META-84): go/no-go maandag 7 december, delta woensdag 9 december en eerste Brevo-send donderdag 10 december (briefing AUT-14).
 
 Goed gedaan: een delta-run leest Mailchimp sinds T0 (nieuwe subscribed, nieuwe unsubscribed/cleaned, gewijzigde taal of naam), past alleen die mutaties toe via dezelfde registerlogica (suppressies eerst, read-back, geen mail) en legt een nieuw T0 vast. Buiten mandaat: writer-cutover, consent-route, verzending.
 
-Stand 29 oktober: go/no-go gedraaid ([rapport](../reports/brevo-go-no-go-2026-10-29.md)): alleen het verouderde attest blokkeert, bestemming geverifieerd, delta 9/9/1. Delta niet uitgevoerd (zou op 11 november opnieuw moeten). Klaar als: go/no-go 9 november gedocumenteerd, nieuw attest, delta 11 november uitgevoerd en teruggelezen met eventlogbewijs, nieuw T0 in het register, terugmelding naar ciiic-nieuwsbrief.
+Stand 29 oktober: go/no-go gedraaid ([rapport](../reports/brevo-go-no-go-2026-10-29.md)): alleen het verouderde attest blokkeert, bestemming geverifieerd, delta 9/9/1. Op 3 december telde lijst 20 volgens AUT-14 nog 2.163 leden, gelijk aan de baseline. Klaar als: go/no-go 7 december gedocumenteerd, nieuw attest, delta 9 december uitgevoerd en teruggelezen met eventlogbewijs, nieuw T0 in het register, terugmelding naar ciiic-nieuwsbrief.
 
 ### 10. Import-CLI's drukken geen oorzaak af
 
@@ -37,7 +37,7 @@ Klaar als: providerroute en clicktrackingbesluit in `done/decisions.md`, geautor
 ## Recently done
 
 - 2026-10-29, PR #11 (`94e7463`): consentscopes (contract v2: `newsletter`, `event:<slug>`, adresniveau `*`) na flagship-review op `ef05ec3` gemerged en gedeployed; briefing AUT-11 met bewijs gesloten. 93 tests groen.
-- 2026-10-21, PR #10 (`122842a`): Brevo-delta-tool (`consent-delta-import.mjs`: dry-run, go-no-go, apply, event-log) onafhankelijk gereviewd en gemerged; één allowlist-fix. 84 tests groen. #9 blijft open tot go/no-go 26 oktober en delta 28 oktober.
+- 2026-10-21, PR #10 (`122842a`): Brevo-delta-tool (`consent-delta-import.mjs`: dry-run, go-no-go, apply, event-log) onafhankelijk gereviewd en gemerged; één allowlist-fix. 84 tests groen. #9 blijft open voor de go/no-go en productiedelta.
 - 2026-10-21, PR #9: Brevo-baseline op productie geleverd (lijst 20, 2.163 writes, read-back schoon, 0 mail in venster; idempotentie zie rapport); diff-akkoord en churn-marge in `done/decisions.md`; migratiebriefings van 8 en 19 oktober met bewijs gesloten; lijst-ID en delta 28 oktober naar ciiic-nieuwsbrief. #7 naar `done/register.md`. Timeout-fix in `consent-preflight.mjs`.
 - 2026-10-19, PR #8 (`ce23937`): importtool onafhankelijk gereviewd, drie guards hersteld; 70 tests groen. Codegereed, TODO #7 blijft open voor akkoord en productie-import.
 - 2026-10-19, PR #7 (`e32df11`): Brevo-grondslagbesluit, definitieve dry-run en RBL-logmeting gereviewd; RBL-briefing geleverd. TODO #7/#6 blijven open; importtool gebrieft.
