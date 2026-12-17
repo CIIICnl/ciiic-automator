@@ -8,13 +8,13 @@ _(leeg)_
 
 ## Open werk
 
-### 9. Brevo-delta en go/no-go in de week van de send (send donderdag 10 december)
+### 9. Brevo-delta en go/no-go in de week van de send (send donderdag 7 januari 2027)
 
-**[flagship-review] [beslissing Jaap]** Baseline staat (21 oktober, lijst 20, 2.163 leden, 464 suppressies; [bewijs](../reports/brevo-baseline-import-2026-10-21.md)). Sindsdien schrijven Form43/feed7 en de automator nog op Mailchimp; alles wat na T0 `2026-10-21T11:01:06.771Z` binnenkomt of afmeldt moet vóór de send naar lijst 20, met suppressies voorop. Jaap besloot op 27 november (META-84): go/no-go maandag 7 december, delta woensdag 9 december en eerste Brevo-send donderdag 10 december (briefing AUT-14).
+**[flagship-review] [beslissing Jaap]** Baseline staat (21 oktober, lijst 20, 2.163 leden, 464 suppressies; [bewijs](../reports/brevo-baseline-import-2026-10-21.md)). Sindsdien schrijven Form43/feed7 en de automator nog op Mailchimp; alles wat na T0 `2026-10-21T11:01:06.771Z` binnenkomt of afmeldt moet vóór de send naar lijst 20, met suppressies voorop. De eerste Brevo-send is donderdag 7 januari 2027 (Jaap, 10 december, bevestigd 17 december; JW-89); go/no-go en delta dinsdag 5 januari. Dit vervangt de planning van 7, 9 en 10 december (META-84, AUT-14). De laatste Mailchimp-editie is die van 17 december.
 
 Goed gedaan: een delta-run leest Mailchimp sinds T0 (nieuwe subscribed, nieuwe unsubscribed/cleaned, gewijzigde taal of naam), past alleen die mutaties toe via dezelfde registerlogica (suppressies eerst, read-back, geen mail) en legt een nieuw T0 vast. Buiten mandaat: writer-cutover, consent-route, verzending.
 
-Stand 29 oktober: go/no-go gedraaid ([rapport](../reports/brevo-go-no-go-2026-10-29.md)): alleen het verouderde attest blokkeert, bestemming geverifieerd, delta 9/9/1. Op 3 december telde lijst 20 volgens AUT-14 nog 2.163 leden, gelijk aan de baseline. Klaar als: go/no-go 7 december gedocumenteerd, nieuw attest, delta 9 december uitgevoerd en teruggelezen met eventlogbewijs, nieuw T0 in het register, terugmelding naar ciiic-nieuwsbrief.
+Stand 29 oktober: go/no-go gedraaid ([rapport](../reports/brevo-go-no-go-2026-10-29.md)): alleen het verouderde attest blokkeert, bestemming geverifieerd, delta 9/9/1. Op 3 december telde lijst 20 volgens AUT-14 nog 2.163 leden, gelijk aan de baseline. Op 7 december blokkeerde weer alleen het attest; delta toen 50 suppressies, 58 toevoegingen, 5 naamupdates, 0 holds (AUT-15). Klaar als: go/no-go 5 januari gedocumenteerd, nieuw attest, verse delta uitgevoerd en teruggelezen met eventlogbewijs, nieuw T0 in het register, terugmelding naar ciiic-nieuwsbrief.
 
 ### 10. Import-CLI's drukken geen oorzaak af
 
