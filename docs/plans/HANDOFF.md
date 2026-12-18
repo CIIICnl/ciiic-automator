@@ -1,21 +1,17 @@
-# Review-en-merge PR #12 (AUT-17), tier flagship-review
+# Productieproef IX Award (AUT-17), tier workhorse
 
-Rol: stuur.
+Rol: uitvoer.
 
-## Stand bij vertrek (18 december 2026)
+## Stand 18 december 2026
 
-- [PR #12](https://github.com/CIIICnl/ciiic-automator/pull/12), head `9f8ca139523fffd36e689b88a33ab5bfb3c85f20`, wacht op onafhankelijke flagship-herreview. De [eerdere review](https://github.com/CIIICnl/ciiic-automator/pull/12#pullrequestreview-6410554811) vroeg privacyherstel. Slack bevat nu alleen het vaste routelabel en de titelvrije link op basis van een gevalideerde pagina-UUID. De vrije labels blijven volledig in Notion; contract en PR-body vermelden de afwijking. Beide routes getest met synthetische persoonsgegevens in velden 7 en 18 en een Notion-titelslug, inclusief volledige Notion-inhoud, volledige Slack-payload, herhaling en onbruikbare pagina-ID. npm test 100/100, CI Node 20 en 22 groen op deze SHA. Main bevat de route nog niet.
-- Notion-database onder Toepassers Award aangemaakt: [Nominaties CIIIC IX Impact Award 2027](https://app.notion.com/p/43a11fb08c9e81c2929cf6ca6cd23d00). Productie-integratie pdf-maker heeft toegang, 24 eigenschappen incl. drie jury-statusopties teruggelezen.
-- Coolify relaybot: IX_AWARD_WEBHOOK_SECRET en IX_AWARD_NOTION_DATA_SOURCE_ID aangemaakt en teruggelezen (runtime-only). Nog geen deployment. Kanaal-ID IX_AWARD_SLACK_CHANNEL ontbreekt; Jaap heeft de taak om #ix-award te maken en bot CIIIC Agent uit te nodigen.
-- JW-104 sleutelregister gepubliceerd en per 18 december nog open. FRM-31 contract gepubliceerd met blokkade AUT-17. AUT-17 blijft open tot productieproef en bewijs, inclusief levering JW-104.
+[PR #12](https://github.com/CIIICnl/ciiic-automator/pull/12) na [onafhankelijke goedkeuring](https://github.com/CIIICnl/ciiic-automator/pull/12#pullrequestreview-6410836248) van 9f8ca13 gemerged als 432e4c1. 100/100 lokaal, CI Node 20 en 22 groen. Coolify finished, /health healthy, persistent /data bevestigd. Live POST zonder handtekening 403 invalid_signature, correct getekend met alleen form_id 53 geeft 400 invalid_entry. Geen geldige inzending gedaan. Notion-schema (24 eigenschappen) en runtime-secret en data source eerder teruggelezen. CIIIC Agent geverifieerd met auth.test, conversations.list geeft missing_scope. Kanaal niet zichtbaar in CIIIC Slack, IX_AWARD_SLACK_CHANNEL ontbreekt. Jaaps [taak](https://dash-links.jaapstronks.nl/open/todo/2b0ca24) staat open. Forms-feed blijft uit, FRM-31 geblokkeerd. Bij fouten geen feed vrijgeven, bij regressie terug naar werkende versie 9bf78c9.
 
-## Opdracht
+## Opdracht zodra Jaap het kanaal heeft gemaakt en de bot uitgenodigd
 
-1. Review PR #12 onafhankelijk, op actuele head-SHA; loop autorisatie, raw-body signature, mapping en privacy, SQLite-receipt/concurrentie en foutafhandeling na. Draai npm test. Noteer oordeel en SHA in review. Bij wijzigingsverzoek: terug naar uitvoer.
-2. Bij akkoord en groene verplichte checks: merge uitsluitend de goedgekeurde SHA, wacht deploy af en controleer /health. Laad de livegang-skill plus Coolify-skill voor de productieproef. Controleer het kanaal en botlidmaatschap, configureer IX_AWARD_SLACK_CHANNEL en verifieer het duurzame /data-volume.
-3. Volg de proef en cleanup in docs/reference/ix-award-webhook.md: ongeldige auth, synthetische geldige inzending met persoonsgegevens in beide vrije labels, identieke herhaling, werkende titelvrije Notion-link en privacy van de hele Slack-melding, alleen synthetische rij/bericht opruimen. Controleer ook levering JW-104.
-4. Registreer bewijs per Done when van AUT-17 via briefings.sh evidence/close wanneer aantoonbaar geleverd. FRM-31 wordt dan vrijgegeven aan forms voor de end-to-end feedproef. Bij blokkade laat AUT-17 open en noteer de concrete resterende stap.
-5. Rond merge-housekeeping af en overschrijf deze handoff; behoud het nog wachtende werk hieronder en neem deze overschrijfplicht weer op als laatste genummerde stap.
+1. Laad livegang en ciiic-coolify. Controleer kanaal-ID en botlidmaatschap via Slack zelf, stel IX_AWARD_SLACK_CHANNEL in op relaybot, redeploy en controleer configuratie en gezondheid.
+2. Volg docs/reference/ix-award-webhook.md voor de synthetische proef, herhaling, volledige Notion-inhoud en Slack-bericht, linkcontrole en gerichte cleanup. Slack bevat om privacyredenen alleen de route en titelvrije link. Controleer vooraf of je de melding kunt terugvinden en verwijderen. Een herhaling verstuurt geen gemiste melding.
+3. Wacht op: JW-104 (sleutelregister, jaap-work, nog open op 18 december). Controleer met briefing-status. Sluit AUT-17 pas met bewijs per criterium na proef, cleanup en levering JW-104. Dan kan forms FRM-31 oppakken.
+4. Overschrijf deze handoff, behoud het doorgeefblok en de terugkeer-check en neem deze overschrijfplicht weer op als laatste genummerde stap.
 
 ## Terugkeer-check
 

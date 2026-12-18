@@ -40,10 +40,14 @@ PR #9 kreeg op 21 oktober geen eigen log-entry; nu meegeteld (TODO #7 gesloten m
 
 clean. TODO #11 gesloten (Recently done, register, write-up `done/2026-10.md`); merge vastgepind op de flagship-goedgekeurde SHA `ef05ec3`, deploy via webhook bevestigd. Briefing AUT-11 met bewijs geleverd, terugmelding `consent-scope-live` naar ciiic-nieuwsbrief gepubliceerd. Drie niet-blokkerende reviewpunten bewust zonder item (zie write-up). Claimbord leeg, Recently done vijf regels, repo-hygiene schoon, TODO.md 4 items / 5,5 KB. Drempel: 0 open signalen, geen conflict, 8 log-entries sinds nulpunt; niet gehaald.
 
+### 2026-12-18 - Merge-housekeeping PR #12 (AUT-17)
+
+[PR #12](https://github.com/CIIICnl/ciiic-automator/pull/12) gemerged als 432e4c1 en gedeployd. Clean. Werk uit briefing AUT-17, geen TODO-claim. Proef en JW-104 blijven bij AUT-17 en in de handoff. Repo-root schoon, TODO 43 regels. Ledger van 8 naar 9 logblokken (enkele blokken bundelen merges), 0 signalen, geen conflict, drempel niet gehaald.
+
 ## Laatste diepe audit
 
 Nog geen. Repo aangesloten op de werkwijze op 2026-09-10 via `/workflow-init`; dat telt als nulpunt, niet als audit.
 
 ## Nudges-teller
 
-Merges sinds laatste audit: 9
+Merges sinds laatste audit: 10
