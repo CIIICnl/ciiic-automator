@@ -1,17 +1,18 @@
-# Productieproef IX Award (AUT-17), tier workhorse
+# Opleverbewijs AUT-17 afronden, tier workhorse
 
-Rol: uitvoer.
+Rol: stuur.
 
-## Stand 18 december 2026
+Wacht op: JW-104
 
-[PR #12](https://github.com/CIIICnl/ciiic-automator/pull/12) na [onafhankelijke goedkeuring](https://github.com/CIIICnl/ciiic-automator/pull/12#pullrequestreview-6410836248) van 9f8ca13 gemerged als 432e4c1. 100/100 lokaal, CI Node 20 en 22 groen. Coolify finished, /health healthy, persistent /data bevestigd. Live POST zonder handtekening 403 invalid_signature, correct getekend met alleen form_id 53 geeft 400 invalid_entry. Geen geldige inzending gedaan. Notion-schema (24 eigenschappen) en runtime-secret en data source eerder teruggelezen. CIIIC Agent geverifieerd met auth.test, conversations.list geeft missing_scope. Kanaal niet zichtbaar in CIIIC Slack, IX_AWARD_SLACK_CHANNEL ontbreekt. Jaaps [taak](https://dash-links.jaapstronks.nl/open/todo/2b0ca24) staat open. Forms-feed blijft uit, FRM-31 geblokkeerd. Bij fouten geen feed vrijgeven, bij regressie terug naar werkende versie 9bf78c9.
+## Stand 18 december 2026, 14:07 CET
 
-## Opdracht zodra Jaap het kanaal heeft gemaakt en de bot uitgenodigd
+[PR #12](https://github.com/CIIICnl/ciiic-automator/pull/12) na [onafhankelijke goedkeuring](https://github.com/CIIICnl/ciiic-automator/pull/12#pullrequestreview-6410836248) van 9f8ca13 gemerged als 432e4c1. 100/100 lokaal, CI Node 20 en 22 groen. De productieproef is voltooid. Geen herhaling nodig. Jaaps taak 2b0ca24 afgevinkt. Alleen het sleutelregister ontbreekt. Forms-feed blijft uit tot FRM-31.
 
-1. Laad livegang en ciiic-coolify. Controleer kanaal-ID en botlidmaatschap via Slack zelf, stel IX_AWARD_SLACK_CHANNEL in op relaybot, redeploy en controleer configuratie en gezondheid.
-2. Volg docs/reference/ix-award-webhook.md voor de synthetische proef, herhaling, volledige Notion-inhoud en Slack-bericht, linkcontrole en gerichte cleanup. Slack bevat om privacyredenen alleen de route en titelvrije link. Controleer vooraf of je de melding kunt terugvinden en verwijderen. Een herhaling verstuurt geen gemiste melding.
-3. Wacht op: JW-104 (sleutelregister, jaap-work, nog open op 18 december). Controleer met briefing-status. Sluit AUT-17 pas met bewijs per criterium na proef, cleanup en levering JW-104. Dan kan forms FRM-31 oppakken.
-4. Overschrijf deze handoff, behoud het doorgeefblok en de terugkeer-check en neem deze overschrijfplicht weer op als laatste genummerde stap.
+## Opdracht
+
+1. Controleer levering van JW-104 met briefing-status en lees het bewijs. Bevestig het register voor IX_AWARD_WEBHOOK_SECRET en de contractbriefing FRM-31 van 18 december aan forms.
+2. Genereer met briefings.sh evidence het actuele sjabloon voor ciiic-automator--from--forms--2026-12-17.md. Gebruik de productiecontrole in docs/reference/ix-award-webhook.md en het bewijs van JW-104. Sluit AUT-17 met close --outcome delivered --evidence en controleer dat FRM-31 vrij is voor de Forms-feed en ketenproef.
+3. Overschrijf deze handoff, behoud het doorgeefblok en de terugkeer-check en neem deze overschrijfplicht weer op als laatste genummerde stap.
 
 ## Terugkeer-check
 
