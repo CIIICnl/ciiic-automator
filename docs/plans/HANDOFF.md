@@ -1,18 +1,18 @@
-# Opleverbewijs AUT-17 afronden, tier workhorse
+# Mailbox.org-hertest AUT-16, tier workhorse
 
-Rol: stuur.
+Rol: uitvoer.
 
-Wacht op: JW-104
+## Stand 18 december 2026
 
-## Stand 18 december 2026, 14:07 CET
+AUT-17 is geleverd. De onafhankelijke review, merge van PR #12, productieproef en het in JW-104 geleverde sleutelregister zijn als bewijs geregistreerd in _meta (`03dda768`). FRM-31 is vrijgegeven voor de Forms-feed en de ketenproef. Die worden in forms uitgevoerd.
 
-[PR #12](https://github.com/CIIICnl/ciiic-automator/pull/12) na [onafhankelijke goedkeuring](https://github.com/CIIICnl/ciiic-automator/pull/12#pullrequestreview-6410836248) van 9f8ca13 gemerged als 432e4c1. 100/100 lokaal, CI Node 20 en 22 groen. De productieproef is voltooid. Geen herhaling nodig. Jaaps taak 2b0ca24 afgevinkt. Alleen het sleutelregister ontbreekt. Forms-feed blijft uit tot FRM-31.
+De wachtende mailbox.org-hertest (AUT-16, TODO #6) is apart door Jaap geautoriseerd op 10 december. De eerste Brevo-send is op 7 januari 2027; de go/no-go en delta blijven gepland op 5 januari.
 
 ## Opdracht
 
-1. Controleer levering van JW-104 met briefing-status en lees het bewijs. Bevestig het register voor IX_AWARD_WEBHOOK_SECRET en de contractbriefing FRM-31 van 18 december aan forms.
-2. Genereer met briefings.sh evidence het actuele sjabloon voor ciiic-automator--from--forms--2026-12-17.md. Gebruik de productiecontrole in docs/reference/ix-award-webhook.md en het bewijs van JW-104. Sluit AUT-17 met close --outcome delivered --evidence en controleer dat FRM-31 vrij is voor de Forms-feed en ketenproef.
-3. Overschrijf deze handoff, behoud het doorgeefblok en de terugkeer-check en neem deze overschrijfplicht weer op als laatste genummerde stap.
+1. Lees briefing AUT-16 (`ciiic-automator--from--ciiic-nieuwsbrief--2026-12-10.md`) en volg het daarin gegeven mandaat voor één hertest naar een beheerd mailbox.org-adres. Controleer de huidige testconfiguratie en dat nog geen hertest onder dit mandaat is uitgevoerd.
+2. Leg het resultaat uit de Brevo-eventlog vast, inclusief sender-IP en tijd, zonder adressen in git. Werk TODO #6 bij volgens de uitkomst en de criteria van AUT-16. Bij weigering een concrete supportvraag voor Jaap klaarzetten; geen support inschakelen zonder akkoord.
+3. Lever AUT-16 met bewijs, zodat ciiic-nieuwsbrief de stand kan overnemen. Overschrijf deze handoff, behoud het doorgeefblok en de terugkeer-check en neem deze overschrijfplicht weer op als laatste genummerde stap.
 
 ## Terugkeer-check
 
