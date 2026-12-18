@@ -1,15 +1,22 @@
-# Review-en-merge PR #12 (AUT-17), tier flagship-review
+# Herstel PR #12 (AUT-17), tier flagship-review
 
-Rol: stuur.
+Rol: uitvoer.
 
 ## Stand bij vertrek (18 december 2026)
 
-- [PR #12](https://github.com/CIIICnl/ciiic-automator/pull/12), head `e26299ec418b284cd854a526112b112ad8ea67b8`, wacht op onafhankelijke flagship-review. Implementatie en contract in de PR; 98 tests groen. Main bevat de route nog niet.
+- [Onafhankelijke review](https://github.com/CIIICnl/ciiic-automator/pull/12#pullrequestreview-6410554811) op e26299ec418b284cd854a526112b112ad8ea67b8 vraagt wijzigingen. Geen merge of productieproef. npm test 98/98 en CI groen. Lokale proef met gemockte diensten gaf 201 en stuurde een synthetisch e-mailadres uit veld 7 en telefoonnummer uit 18 letterlijk door naar de Slack-payload. JW-104 staat nog open.
 - Notion-database onder Toepassers Award aangemaakt: [Nominaties CIIIC IX Impact Award 2027](https://app.notion.com/p/43a11fb08c9e81c2929cf6ca6cd23d00). Productie-integratie pdf-maker heeft toegang, 24 eigenschappen incl. drie jury-statusopties teruggelezen.
 - Coolify relaybot: IX_AWARD_WEBHOOK_SECRET en IX_AWARD_NOTION_DATA_SOURCE_ID aangemaakt en teruggelezen (runtime-only). Nog geen deployment. Kanaal-ID IX_AWARD_SLACK_CHANNEL ontbreekt; Jaap heeft de taak om #ix-award te maken en bot CIIIC Agent uit te nodigen.
 - JW-104 sleutelregister gepubliceerd, FRM-31 contract gepubliceerd met blokkade AUT-17. AUT-17 blijft open tot bewijs.
 
 ## Opdracht
+
+1. Werk op feat/ix-award-intake in PR #12. Verwerk de review in postAwardMessage. Bewaar alle gegevens in Notion. Gebruik bij ongecontroleerde vrije tekst alleen de route en een titelvrije Notion-link uit page.id in Slack. Leg de afwijking van de gewenste organisatie- en toepassingslabels vast in contract en PR.
+2. Test beide routes met synthetische persoonsgegevens in velden 7 en 18 en de Notion-slug. Controleer de hele Slack-payload, de volledige Notion-inhoud en herhaling. Draai npm test en push naar dezelfde PR. Merge niet zelf.
+3. Overschrijf deze handoff voor onafhankelijke review-en-merge op de nieuwe SHA, behoud de onderstaande productieopdracht en het doorgeefblok en neem de overschrijfplicht weer op als laatste genummerde stap.
+
+## Daarna bij onafhankelijke review-en-merge
+
 
 1. Review PR #12 onafhankelijk, op actuele head-SHA; loop autorisatie, raw-body signature, mapping en privacy, SQLite-receipt/concurrentie en foutafhandeling na. Draai npm test. Noteer oordeel en SHA in review. Bij wijzigingsverzoek: terug naar uitvoer.
 2. Bij akkoord: merge uitsluitend de goedgekeurde SHA, wacht deploy af en controleer /health. Laad de livegang-skill plus Coolify-skill voor de productieproef. Controleer het kanaal en botlidmaatschap, configureer IX_AWARD_SLACK_CHANNEL en verifieer het duurzame /data-volume.
@@ -39,6 +46,13 @@ Rol: stuur. Beslisronde met Jaap over de eerste Brevo-send van donderdag 7 janua
 - Coolify-API werkt via `ciiic-env` met `$COOLIFY_URL/deployments/applications/m7z1z547ie42j0d60fy0tvxx?take=2` (`COOLIFY_URL` bevat al `/api/v1`).
 
 #### Opdracht
+
+1. Werk op feat/ix-award-intake in PR #12. Verwerk de review in postAwardMessage. Bewaar alle gegevens in Notion. Gebruik bij ongecontroleerde vrije tekst alleen de route en een titelvrije Notion-link uit page.id in Slack. Leg de afwijking van de gewenste organisatie- en toepassingslabels vast in contract en PR.
+2. Test beide routes met synthetische persoonsgegevens in velden 7 en 18 en de Notion-slug. Controleer de hele Slack-payload, de volledige Notion-inhoud en herhaling. Draai npm test en push naar dezelfde PR. Merge niet zelf.
+3. Overschrijf deze handoff voor onafhankelijke review-en-merge op de nieuwe SHA, behoud de onderstaande productieopdracht en het doorgeefblok en neem de overschrijfplicht weer op als laatste genummerde stap.
+
+## Daarna bij onafhankelijke review-en-merge
+
 
 1. Laat Jaap de Automations-pagina in Brevo opnieuw bevestigen en zet een vers attest `<T>-automations.json` (0600, velden als in het doorgeefblok) in `/data/consent/migration`; via een script dat Jaap zelf draait.
 2. Laat Jaap het go/no-go-commando uit het doorgeefblok draaien met `--automation-evidence` naar het nieuwe attest. Lees de uitkomst: `go`, `destination.verified`, delta-aantallen, holds, `unexpectedSuppression`. Bij een blacklist op een lid van lijst 20: adres eerst handmatig uit lijst 20, dan opnieuw.
