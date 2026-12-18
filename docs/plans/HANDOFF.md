@@ -1,10 +1,35 @@
-# Go/no-go en delta dinsdag 5 januari 2027 (beslisronde, TODO #9, tier `flagship-review`)
+# Review-en-merge PR #12 (AUT-17), tier flagship-review
+
+Rol: stuur.
+
+## Stand bij vertrek (18 december 2026)
+
+- [PR #12](https://github.com/CIIICnl/ciiic-automator/pull/12), head `e26299ec418b284cd854a526112b112ad8ea67b8`, wacht op onafhankelijke flagship-review. Implementatie en contract in de PR; 98 tests groen. Main bevat de route nog niet.
+- Notion-database onder Toepassers Award aangemaakt: [Nominaties CIIIC IX Impact Award 2027](https://app.notion.com/p/43a11fb08c9e81c2929cf6ca6cd23d00). Productie-integratie pdf-maker heeft toegang, 24 eigenschappen incl. drie jury-statusopties teruggelezen.
+- Coolify relaybot: IX_AWARD_WEBHOOK_SECRET en IX_AWARD_NOTION_DATA_SOURCE_ID aangemaakt en teruggelezen (runtime-only). Nog geen deployment. Kanaal-ID IX_AWARD_SLACK_CHANNEL ontbreekt; Jaap heeft de taak om #ix-award te maken en bot CIIIC Agent uit te nodigen.
+- JW-104 sleutelregister gepubliceerd, FRM-31 contract gepubliceerd met blokkade AUT-17. AUT-17 blijft open tot bewijs.
+
+## Opdracht
+
+1. Review PR #12 onafhankelijk, op actuele head-SHA; loop autorisatie, raw-body signature, mapping en privacy, SQLite-receipt/concurrentie en foutafhandeling na. Draai npm test. Noteer oordeel en SHA in review. Bij wijzigingsverzoek: terug naar uitvoer.
+2. Bij akkoord: merge uitsluitend de goedgekeurde SHA, wacht deploy af en controleer /health. Laad de livegang-skill plus Coolify-skill voor de productieproef. Controleer het kanaal en botlidmaatschap, configureer IX_AWARD_SLACK_CHANNEL en verifieer het duurzame /data-volume.
+3. Volg de proef en cleanup in docs/reference/ix-award-webhook.md: ongeldige auth, synthetische geldige inzending, identieke herhaling, privacy van Slack, alleen synthetische rij/bericht opruimen. Controleer ook levering JW-104.
+4. Registreer bewijs per Done when van AUT-17 via briefings.sh evidence/close wanneer aantoonbaar geleverd. FRM-31 wordt dan vrijgegeven aan forms voor de end-to-end feedproef. Bij blokkade laat AUT-17 open en noteer de concrete resterende stap.
+5. Rond merge-housekeeping af en overschrijf deze handoff; behoud het nog wachtende werk hieronder en neem deze overschrijfplicht weer op als laatste genummerde stap.
+
+## Terugkeer-check
+
+- [x] **AUT-12** Beantwoord via briefing AUT-14 (`ciiic-automator--from--ciiic-nieuwsbrief--2026-12-03.md`): eerste Brevo-send donderdag 10 december, go/no-go maandag 7 december en delta woensdag 9 december. Achterhaald: de send is 7 januari 2027, go/no-go en delta 5 januari.
+
+## Doorgeefblok: bestaande opdrachten behouden
+
+### Go/no-go en delta dinsdag 5 januari 2027 (beslisronde, TODO #9, tier `flagship-review`)
 
 Rol: stuur. Beslisronde met Jaap over de eerste Brevo-send van donderdag 7 januari 2027: go/no-go read-only draaien, rapport en besluit vastleggen, daarna de delta.
 
 **Verplaatst.** De eerste Brevo-editie ging van 10 december naar 7 januari 2027 (Jaap, 10 december, bevestigd 17 december; JW-89, AUT-15). De laatste Mailchimp-editie is die van 17 december; in de kerstvakantie gaat er niets uit. **Start de go/no-go niet vóór 5 januari**: het attest is drie dagen geldig en een delta van december is dan oud. Wel nu al startbaar: de hertest bij mailbox.org (briefing AUT-16, `workhorse`) en TODO #10.
 
-## Stand bij vertrek (5 december)
+#### Stand bij vertrek (5 december)
 
 - PR #11 (consentscopes, contract v2) gemerged als `94e7463` op de flagship-goedgekeurde SHA `ef05ec3`; Coolify-deploy finished, `/health` healthy. TODO #11 dicht, briefing AUT-11 met bewijs geleverd, terugmelding `2026-10-29--from-ciiic-automator--to-ciiic-nieuwsbrief--consent-scope-live.md` gepubliceerd (eventmails altijd via de snapshot).
 - Go/no-go van 7 december, 15:02 CET (bron: briefing AUT-15): bestemming geverifieerd, nul afwijkingen, alleen het verlopen attest blokkeerde. Delta 50 suppressies, 58 toevoegingen, 5 naamupdates, 0 holds; achterhaald, alleen als referentie.
@@ -13,7 +38,7 @@ Rol: stuur. Beslisronde met Jaap over de eerste Brevo-send van donderdag 7 janua
 - De permissieclassifier weigert productie-reads (ssh naar de relaybot-container) vanuit de agent: Jaap draait het commando uit het doorgeefblok zelf met `! bash <script>` of plakt het.
 - Coolify-API werkt via `ciiic-env` met `$COOLIFY_URL/deployments/applications/m7z1z547ie42j0d60fy0tvxx?take=2` (`COOLIFY_URL` bevat al `/api/v1`).
 
-## Opdracht
+#### Opdracht
 
 1. Laat Jaap de Automations-pagina in Brevo opnieuw bevestigen en zet een vers attest `<T>-automations.json` (0600, velden als in het doorgeefblok) in `/data/consent/migration`; via een script dat Jaap zelf draait.
 2. Laat Jaap het go/no-go-commando uit het doorgeefblok draaien met `--automation-evidence` naar het nieuwe attest. Lees de uitkomst: `go`, `destination.verified`, delta-aantallen, holds, `unexpectedSuppression`. Bij een blacklist op een lid van lijst 20: adres eerst handmatig uit lijst 20, dan opnieuw.
@@ -21,11 +46,7 @@ Rol: stuur. Beslisronde met Jaap over de eerste Brevo-send van donderdag 7 janua
 4. Schrijf `docs/reports/brevo-go-no-go-2027-01-05.md` en het besluit in `done/decisions.md`; werk TODO #9 bij. Op een branch, gemerged naar main (docs-only).
 5. Doe daarna dezelfde dag de delta (zelfde rol en tier; procedure in het doorgeefblok): Jaaps akkoord op het verse diff, toepassen, teruglezen, T1 naar ciiic-nieuwsbrief. Op 6 januari worden de drafts klaargezet; controleer op 7 januari vóór verzending nog eens op late Mailchimp-afmeldingen en bounces. Overschrijf dan deze handoff, behoud doorgeefblok en terugkeer-check, en neem deze overschrijfplicht weer op als laatste genummerde stap.
 
-## Terugkeer-check
 
-- [x] **AUT-12** Beantwoord via briefing AUT-14 (`ciiic-automator--from--ciiic-nieuwsbrief--2026-12-03.md`): eerste Brevo-send donderdag 10 december, go/no-go maandag 7 december en delta woensdag 9 december. Achterhaald: de send is 7 januari 2027, go/no-go en delta 5 januari.
-
-## Doorgeefblok: bestaande opdrachten behouden
 
 **Go/no-go en delta dinsdag 5 januari 2027 (TODO #9, `flagship-review`, beslisronde met Jaap).** Jaap draait de productie-reads zelf. Vervang `<T>` in het commando door de tijdstempel van het verse attest. Go/no-go read-only:
 
