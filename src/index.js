@@ -9,6 +9,7 @@ import { parseEventFromEmail, parseNewsletterItemFromEmail, parseInboxItemFromEm
 import { createEvent, createContentItem, createInboxItem, addComment, testConnection as testNotion } from './services/notion.js';
 import { sendEventConfirmation, sendNewsletterItemConfirmation, sendErrorNotification, sendDraftResumeEmail, testConnection as testBrevo } from './services/brevo.js';
 import { processRegistration, processStatusChange, processCheckin, verifySignature, isWebhookSecretConfigured } from './services/jaarevent.js';
+import { createAwardRouter } from './services/ix-award.js';
 import { processSxswSubmission } from './services/sxsw.js';
 import { processNewsletterOptin } from './services/newsletter-optin.js';
 import { targetsCiiicAudience } from './services/newsletter-optin.js';
@@ -34,6 +35,7 @@ app.use(express.json({
   verify: (req, _res, buf) => { req.rawBody = buf; },
 }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+app.use('/webhook/ix-award', createAwardRouter());
 app.use('/webhook/marketing', createMarketingRouter());
 app.use('/consent/editions', createEditionRouter());
 
