@@ -82,7 +82,7 @@ function parseEntry(body) {
     children.push({ type: 'heading_2', heading_2: { rich_text: richText(name) } });
     children.push({ type: 'paragraph', paragraph: { rich_text: richText(content) } });
   }
-  return { entryId, route, organization: value('7'), application: value('18'), properties, children };
+  return { entryId, route, properties, children };
 }
 
 export function createAwardReceipts(path = process.env.IX_AWARD_DB_PATH || '/data/ix-award.sqlite') {
@@ -125,9 +125,14 @@ async function notionRequest(path, body) {
   return response.json();
 }
 
-async function postAwardMessage(entry, url) {
+async function postAwardMessage(entry, pageId) {
   if (!process.env.SLACK_BOT_TOKEN || !process.env.IX_AWARD_SLACK_CHANNEL) throw new Error('Slack not configured');
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(pageId)) {
+    throw new Error('Invalid Notion page ID');
+  }
   const route = entry.route === 'zelf' ? 'Eigen aanmelding' : 'Nominatie';
+  // Free-text labels and Notion's title-derived URL may contain personal data.
+  const url = `https://www.notion.so/${pageId.replaceAll('-', '')}`;
   const response = await fetch('https://slack.com/api/chat.postMessage', {
     method: 'POST',
     headers: {
@@ -136,7 +141,7 @@ async function postAwardMessage(entry, url) {
     },
     body: JSON.stringify({
       channel: process.env.IX_AWARD_SLACK_CHANNEL,
-      text: `${route}\nOrganisatie: ${entry.organization}\nToepassing: ${entry.application}\n${url}`,
+      text: `${route}\n${url}`,
       mrkdwn: false, unfurl_links: false, unfurl_media: false,
     }),
     signal: AbortSignal.timeout(15000),
@@ -182,12 +187,12 @@ export function createAwardRouter() {
         parent: { type: 'data_source_id', data_source_id: dataSourceId },
         properties: entry.properties, children: entry.children,
       });
-      if (typeof page.id !== 'string' || typeof page.url !== 'string') throw new Error('Invalid Notion page response');
+      if (typeof page.id !== 'string') throw new Error('Invalid Notion page response');
       // Record receipt before the best-effort Slack notification. A retry must
       // never send a second notification, even if Slack's response was lost.
       receipt.finish(entry.entryId);
       try {
-        await postAwardMessage(entry, page.url);
+        await postAwardMessage(entry, page.id);
       } catch {
         console.error(`IX Award: Slack notification failed for entry ${entry.entryId}`);
         return res.json({ ok: true, slack: false });

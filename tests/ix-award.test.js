@@ -23,6 +23,8 @@ const calls = [];
 let failNotion = false;
 let failSlack = false;
 let existing = false;
+const notionId = '12345678-1234-4234-8234-123456789abc';
+let pageId = notionId;
 test.mock.method(globalThis, 'fetch', async (url, options) => {
   const body = JSON.parse(options.body);
   calls.push({ url, body });
@@ -30,7 +32,12 @@ test.mock.method(globalThis, 'fetch', async (url, options) => {
     if (failNotion) return Response.json({}, { status: 500 });
     return Response.json({ results: existing ? [{ id: 'existing' }] : [] });
   }
-  if (url.endsWith('/pages')) return Response.json({ id: 'new-page', url: 'https://notion.so/new-page' });
+  if (url.endsWith('/pages')) {
+    return Response.json({
+      id: pageId,
+      url: 'https://www.notion.so/Private-Slug-Contact-12345678123442348234123456789abc',
+    });
+  }
   assert.equal(url, 'https://slack.com/api/chat.postMessage');
   return Response.json({ ok: !failSlack });
 });
@@ -47,12 +54,14 @@ const path = '/webhook/ix-award';
 const nomination = {
   id: 100, form_id: 53, '1': 'nominatie', '2': 'Private Nominator',
   '3': 'private@example.test', '4': 'Nominator Org', '5': 'partner',
-  '7': 'Example Organisation', '8': 'cultureel', '9': 'https://example.test',
+  '7': 'Private Organisation org@example.test', '8': 'cultureel', '9': 'https://example.test',
   '11': 'Private Contact', '12': 'contact@example.test', '13': 'hidden',
   '14': 'hidden', '15': 'Projectleider', '16': '0612345678',
-  '18': 'Example Application', '19': 'Long text', '28': 'Evidence',
-  '30': '["https://example.test/image.jpg"]', '31.1': 'akkoord',
-  '32.1': 'akkoord', '33.1': 'akkoord', '34.1': 'akkoord', '35.1': 'akkoord', '36': 'nl',
+  '18': 'Private Application 0600000000', '19': 'Long text', '20': 'Organisation role',
+  '21': 'Practice', '22': 'Collaboration', '23': 'Partners', '24': 'yes',
+  '25': 'Impact', '26': 'Lessons', '28': 'Evidence',
+  '29': '["https://example.test/self.jpg"]', '30': '["https://example.test/image.jpg"]', '31.1': 'akkoord',
+  '32.1': 'akkoord', '33.1': 'akkoord', '34.1': 'akkoord', '35.1': 'akkoord', '36': 'nl', '37': 'Newsletter',
 };
 
 async function post(entry, mode = 'valid') {
@@ -70,26 +79,84 @@ test('invalid authentication and invalid form never reach Notion', async () => {
   assert.equal(calls.length, 0);
 });
 
-test('one Notion page and one privacy-limited Slack message per entry', async () => {
-  const response = await post(nomination);
-  assert.equal(response.status, 201);
-  assert.deepEqual(await response.json(), { ok: true, slack: true });
-  assert.equal(calls.length, 3);
-  const page = calls[1].body;
-  assert.equal(page.properties['Entry-ID'].rich_text[0].text.content, '100');
-  assert.equal(page.properties.Functie.rich_text[0].text.content, 'Projectleider');
-  assert.equal(page.properties.Telefoon.rich_text[0].text.content, '0612345678');
-  assert.equal(page.properties.Deelname.checkbox, false);
-  assert.equal(page.properties.Nominatie.checkbox, true);
-  assert.equal(page.properties.Status.select.name, 'Nieuw');
-  assert.match(JSON.stringify(page.children), /image.jpg/);
-  const message = calls[2].body;
-  assert.match(message.text, /Nominatie\nOrganisatie: Example Organisation\nToepassing: Example Application\nhttps:\/\/notion.so\/new-page/);
-  assert.doesNotMatch(JSON.stringify(message), /Private|@example|0612345678/);
-  assert.equal(message.mrkdwn, false);
-  assert.equal(message.unfurl_links, false);
-  assert.deepEqual(await (await post(nomination)).json(), { ok: true, duplicate: true });
-  assert.equal(calls.length, 3);
+for (const [route, id, label] of [['nominatie', 100, 'Nominatie'], ['zelf', 103, 'Eigen aanmelding']]) {
+  test(`${route}: complete Notion page and only safe route and link in Slack`, async () => {
+    calls.length = 0;
+    const entry = { ...nomination, id, '1': route, '13': 'Directeur', '14': '0600000001' };
+    const self = route === 'zelf';
+    const response = await post(entry);
+    assert.equal(response.status, 201);
+    assert.deepEqual(await response.json(), { ok: true, slack: true });
+    assert.equal(calls.length, 3);
+    const text = value => value ? [{ type: 'text', text: { content: value } }] : [];
+    const page = calls[1].body;
+    assert.deepEqual(page, {
+      parent: { type: 'data_source_id', data_source_id: 'test-source' },
+      properties: {
+        Toepassing: { title: text(entry['18']) },
+        'Entry-ID': { rich_text: text(String(id)) },
+        Route: { select: { name: route } },
+        Status: { select: { name: 'Nieuw' } },
+        'Inzending in Forms': { url: `https://forms.ciiic.nl/wp/wp-admin/admin.php?page=gf_entries&view=entry&id=53&lid=${id}` },
+        Organisatie: { rich_text: text(entry['7']) },
+        'Naam nominator': { rich_text: text(self ? '' : 'Private Nominator') },
+        'E-mail nominator': { rich_text: text(self ? '' : 'private@example.test') },
+        'Organisatie nominator': { rich_text: text(self ? '' : 'Nominator Org') },
+        'Relatie nominator': { rich_text: text(self ? '' : 'partner') },
+        Organisatietype: { rich_text: text('cultureel') },
+        Website: { rich_text: text('https://example.test') },
+        Contactpersoon: { rich_text: text('Private Contact') },
+        'E-mail contactpersoon': { rich_text: text('contact@example.test') },
+        Functie: { rich_text: text(self ? 'Directeur' : 'Projectleider') },
+        Telefoon: { rich_text: text(self ? '0600000001' : '0612345678') },
+        'Nederlandse maker': { rich_text: text('yes') },
+        'Gehoord via': { rich_text: text('Newsletter') },
+        Taal: { rich_text: text('nl') },
+        Deelname: { checkbox: self },
+        Nominatie: { checkbox: !self },
+        Juistheid: { checkbox: true },
+        Beeldgebruik: { checkbox: true },
+        Privacy: { checkbox: true },
+      },
+      children: [
+        ['De toepassing', 'Long text'],
+        ['Rol organisatie', 'Organisation role'],
+        ['Inzet in de praktijk', 'Practice'],
+        ['Samenwerking', 'Collaboration'],
+        ['Makers en partners', 'Partners'],
+        ['Impact', 'Impact'],
+        ['Lessen voor anderen', 'Lessons'],
+        ['Links en onderbouwing', 'Evidence'],
+        ['Beeld', self ? 'https://example.test/self.jpg' : 'https://example.test/image.jpg'],
+      ].flatMap(([heading, content]) => [
+        { type: 'heading_2', heading_2: { rich_text: text(heading) } },
+        { type: 'paragraph', paragraph: { rich_text: text(content) } },
+      ]),
+    });
+    assert.deepEqual(calls[2].body, {
+      channel: 'test-channel',
+      text: `${label}\nhttps://www.notion.so/12345678123442348234123456789abc`,
+      mrkdwn: false, unfurl_links: false, unfurl_media: false,
+    });
+    assert.deepEqual(await (await post(entry)).json(), { ok: true, duplicate: true });
+    assert.equal(calls.length, 3);
+  });
+}
+
+test('invalid Notion page ID prevents Slack delivery and retains the receipt', async () => {
+  calls.length = 0;
+  const entry = { ...nomination, id: 104 };
+  pageId = 'private@example.test';
+  try {
+    const response = await post(entry);
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { ok: true, slack: false });
+    assert.equal(calls.length, 2);
+    assert.deepEqual(await (await post(entry)).json(), { ok: true, duplicate: true });
+    assert.equal(calls.length, 2);
+  } finally {
+    pageId = notionId;
+  }
 });
 
 test('Notion failure is retryable, Slack failure keeps the receipt', async () => {
